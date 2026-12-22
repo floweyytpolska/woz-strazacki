@@ -1,0 +1,14 @@
+# BRYLA TESTOWA - wymiary umowne, to NIE jest zaden prawdziwy woz.
+# Sluzy do sprawdzenia skryptow. Wymiary rzeczywiste w milimetrach.
+model = "test_bryla"
+
+[wymiary]
+dlugosc = 7200
+szerokosc = 2500
+wysokosc_dachu = 3000
+rozstaw_osi = 3900
+zwis_przedni = 1450
+dlugosc_kabiny = 2900
+gora_ramy = 1100
+opona_srednica = 1075
+opona_szerokosc = 315

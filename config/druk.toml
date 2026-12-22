@@ -1,0 +1,13 @@
+# Ustawienia druku FDM. Wymiary w milimetrach wydruku.
+[druk]
+skala = 50
+dysza = 0.4
+warstwa = 0.16
+stol_x = 220
+stol_y = 220
+min_scianka = 1.2     # takze porecze i ramiona lusterek
+luz_czopa = 0.2       # na strone
+rowek_szer = 1.0      # linie drzwi: szerokosc rowka V na powierzchni
+rowek_gleb = 0.5
+nawis_max = 2.0       # krotszy nawis drukuje sie bez podpory
+most_max = 8.0        # dluzszy most liczy sie jako wymagajacy podpory

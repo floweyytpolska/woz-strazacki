@@ -1,0 +1,8 @@
+.env
+tools/
+out/
+referencje/foto/
+referencje/video/
+__pycache__/
+*.pyc
+*.blend1

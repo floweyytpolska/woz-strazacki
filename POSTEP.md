@@ -1,6 +1,6 @@
 # Postęp
 
-**Po przerwie zacznij od tego pliku.**
+**Po przerwie zacznij od tego pliku.** Pełne wymagania: `ZADANIE.md`.
 
 ## Czeka na użytkownika
 

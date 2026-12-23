@@ -1,22 +1,26 @@
-# Model wozu strażackiego 1:50 do druku FDM
+# WozoDruk
 
-**Stan:** narzędzia i skrypty są gotowe i sprawdzone na bryle testowej. **Konkretny wóz nie
-jest jeszcze wybrany**, więc nie ma jego zdjęć, wymiarów ani modelu. `test_bryla` ma umowne
-wymiary i nie przedstawia żadnego prawdziwego pojazdu.
+Skrypty do robienia modeli wozów strażackich gotowych do druku 3D, w skali 1:50, na zwykłą
+drukarkę FDM. Z pliku z wymiarami powstaje model w Blenderze, a program dzieli go na części,
+sprawdza w slicerze i zapisuje jako STL i 3MF.
 
-## Czego potrzeba
+Wszystko działa lokalnie i na darmowych programach.
 
-| program | do czego | Windows | CachyOS |
-|---|---|---|---|
-| Python 3.11+ | `run.py` | instalator z python.org | `sudo pacman -S python` |
-| Blender 5.3 | model, rendery, kontrola siatki | `run.py narzedzia --instaluj blender` (zip portable) | to samo (tar.xz z blender.org) albo `sudo pacman -S blender` |
-| PrusaSlicer 2.9 | kontrola plików | `run.py narzedzia --instaluj prusaslicer` (zip portable) | `sudo pacman -S prusa-slicer` albo Flathub |
-| ffmpeg (opcjonalnie) | klatki z filmów | `run.py narzedzia --instaluj ffmpeg` | `sudo pacman -S ffmpeg` |
-| yt-dlp (opcjonalnie) | pobieranie filmów | `run.py narzedzia --instaluj yt-dlp` | `sudo pacman -S yt-dlp` |
+## Stan projektu
 
-Dodatkowe pakiety Pythona nie są potrzebne (obrazy i obliczenia robi numpy wbudowany w Blendera).
+| co | stan |
+|---|---|
+| Windows 11 | ✅ działa |
+| Windows Server 2025 | ✅ `run.py test` przechodzi w całości (6/6) |
+| Rendery na karcie graficznej | ✅ 7 widoków bryły testowej w 43 s (RTX 5060 Laptop) |
+| Linux (CachyOS) | ⏳ jeszcze niesprawdzone |
+| Model prawdziwego wozu | ⏳ wóz nie jest jeszcze wybrany |
+| Wydruk na drukarce | ⏳ jeszcze niesprawdzone |
 
-## Uruchomienie
+Na razie jest tylko `test_bryla`. Ma umowne wymiary i nie przedstawia żadnego prawdziwego
+pojazdu.
+
+## Szybki start
 
 Windows (PowerShell):
 
@@ -33,18 +37,44 @@ python run.py test
 ```
 
 `test` buduje bryłę testową i sprawdza cały łańcuch: siatkę, slicer, dopasowanie kamery,
-pomiar ze zdjęcia, kupon pasowania i cięcie klatek. Uruchom go po przeniesieniu projektu.
+pomiar ze zdjęcia, kupon pasowania i cięcie klatek. Uruchom go też po każdym przeniesieniu
+projektu na inny komputer.
+
+## Czego potrzeba
+
+| program | do czego | Windows | CachyOS |
+|---|---|---|---|
+| Python 3.11+ | `run.py` | instalator z python.org | `sudo pacman -S python` |
+| Blender 5.3 | model, rendery, kontrola siatki | `run.py narzedzia --instaluj blender` (zip portable) | to samo (tar.xz z blender.org) albo `sudo pacman -S blender` |
+| PrusaSlicer 2.9 | kontrola plików | `run.py narzedzia --instaluj prusaslicer` (zip portable) | `sudo pacman -S prusa-slicer` albo Flathub |
+| ffmpeg (opcjonalnie) | klatki z filmów | `run.py narzedzia --instaluj ffmpeg` | `sudo pacman -S ffmpeg` |
+| yt-dlp (opcjonalnie) | pobieranie filmów | `run.py narzedzia --instaluj yt-dlp` | `sudo pacman -S yt-dlp` |
+
+Dodatkowe pakiety Pythona nie są potrzebne, bo obrazy i obliczenia robi numpy wbudowany
+w Blendera.
+
+Masz już Blendera w innym miejscu, np. na dysku D:? Wpisz ścieżkę do niego w pliku `.env`.
 
 ### Windows Server
 
-- Nie potrzeba monitora ani karty graficznej: Blender działa z `-b`, Cycles liczy na CPU
-  (na GPU, jeśli jest).
-- Bez winget wystarczy instalator Pythona z python.org; resztę pobiera `run.py`.
+- Monitor i karta graficzna nie są wymagane: Blender działa z `-b`, a Cycles liczy na CPU
+  (na GPU, jeśli jest). Test na Server 2025 był robiony na komputerze z kartą RTX 5060.
+- Bez winget wystarczy instalator Pythona z python.org, resztę pobiera `run.py`.
 - Jeśli Blender albo PrusaSlicer nie startuje na czystym serwerze, doinstaluj
   Microsoft Visual C++ Redistributable ze strony Microsoftu.
 
-**Nie sprawdzono na Linuksie ani na Windows Server** - wszystko było uruchamiane tylko
-na Windows 11.
+## Jak dodać nowy wóz
+
+1. Skopiuj `config/wozy/test_bryla.toml` i `modele/test_bryla.py` pod nową nazwą.
+2. W pliku `.toml` zmień `model = "..."` i wpisz wymiary.
+3. Uruchom całość:
+
+```
+python run.py wszystko config/wozy/X.toml
+```
+
+Wyniki trafiają do `out/<nazwa konfiguracji>/`: `stl/`, `calosc_zlozona.3mf`, `plyta_N.3mf`,
+`model.blend`, `rendery/`, `nakladki/`, `kontrola.json`, `slicer.md`.
 
 ## Polecenia
 
@@ -61,20 +91,6 @@ na Windows 11.
 | `python run.py nakladka config/wozy/X.toml dopasowanie.json` | render nałożony na zdjęcie |
 | `python run.py kupon` | płytka do sprawdzenia luzu czopów |
 
-Wyniki trafiają do `out/<nazwa konfiguracji>/`: `stl/`, `calosc_zlozona.3mf`, `plyta_N.3mf`,
-`model.blend`, `rendery/`, `nakladki/`, `kontrola.json`, `slicer.md`.
-
-### Dopasowanie zdjęcia (`nakladka`)
-
-```json
-{"zdjecie": "referencje/foto/bok.jpg",
- "punkty": {"kolo_przod_L_srodek": [412, 633], "kolo_tyl_L_srodek": [1207, 628]},
- "dodatkowe": [[[0, -25, 60], [301, 188]]]}
-```
-
-`punkty` to nazwy z `out/<nazwa>/punkty.json`, `dodatkowe` to pary [punkt modelu w mm wydruku,
-piksel]. Minimum 4 pary, sensownie 6-10, nie wszystkie na jednej ścianie.
-
 ### Pomiar ze zdjęcia (`mierz`)
 
 ```json
@@ -87,29 +103,52 @@ piksel]. Minimum 4 pary, sensownie 6-10, nie wszystkie na jednej ścianie.
 Lewa strona pary to piksel, prawa to milimetry na płaszczyźnie. Mierzone punkty muszą leżeć
 na tej samej płaszczyźnie co odniesienie.
 
-## Ustawienia druku
+### Dopasowanie modelu do zdjęcia (`nakladka`)
 
-`config/druk.toml` (skala 1:50, dysza 0,4, stół 220 x 220, min. ścianka 1,2 mm, luz czopa
-0,2 mm **na stronę**, rowki V 1,0 x 0,5 mm). Profil slicera: `config/slicer/fdm04.ini`.
+```json
+{"zdjecie": "referencje/foto/bok.jpg",
+ "punkty": {"kolo_przod_L_srodek": [412, 633], "kolo_tyl_L_srodek": [1207, 628]},
+ "dodatkowe": [[[0, -25, 60], [301, 188]]]}
+```
 
-Przed drukiem całości wydrukuj `out/kupon/kupon.3mf`: gniazda mają luz 0,10 / 0,15 / 0,20 /
-0,25 / 0,30 mm (liczba nacięć = numer gniazda). Wybrany luz wpisz w `luz_czopa`.
+`punkty` to nazwy z `out/<nazwa>/punkty.json`, a `dodatkowe` to pary [punkt modelu w mm
+wydruku, piksel]. Potrzebne są minimum 4 pary, a najlepiej 6-10, nie wszystkie na jednej
+ścianie.
 
-## API
+## Druk
 
-Skopiuj `.env.example` jako `.env`. Klucze są opcjonalne i **na razie żaden skrypt nie
-wywołuje płatnego API** (limit 0 zł). Wydatki, jeśli kiedyś będą, trafią do `KOSZTY.md`.
+Ustawienia są w `config/druk.toml`, a profil slicera w `config/slicer/fdm04.ini`.
+
+| ustawienie | wartość |
+|---|---|
+| skala | 1:50 |
+| dysza | 0,4 mm |
+| stół | 220 x 220 mm |
+| minimalna ścianka | 1,2 mm |
+| luz czopa | 0,2 mm **na stronę** |
+| rowki V | 1,0 x 0,5 mm |
+
+**Zanim wydrukujesz całość**, wydrukuj `out/kupon/kupon.3mf`. Gniazda mają luz 0,10 / 0,15 /
+0,20 / 0,25 / 0,30 mm, a liczba nacięć to numer gniazda. Luz, który pasuje najlepiej, wpisz
+w `luz_czopa`.
+
+## API i klucze
+
+Skopiuj `.env.example` jako `.env`. Klucze są opcjonalne i **na razie żaden skrypt nie wywołuje
+płatnego API** (limit 0 zł). Wydatki, jeśli kiedyś będą, trafią do `KOSZTY.md`.
+
+Pliku `.env` nie wrzucaj na GitHuba.
 
 ## Układ plików
 
-| katalog | zawartość |
+| plik lub katalog | zawartość |
 |---|---|
 | `run.py` | punkt startowy |
 | `woz/` | zwykły Python: narzędzia, slicer, STL/3MF, pomiary, samotest |
 | `bl/` | kod w Blenderze: geometria, czopy, kontrola, orientacja, rendery, kamera |
-| `modele/` | modele pojazdów (`build(ctx)`); na razie tylko `test_bryla.py` |
+| `modele/` | modele pojazdów (`build(ctx)`), na razie tylko `test_bryla.py` |
 | `config/` | druk, slicer, wymiary pojazdów |
 | `testy/` | test dopasowania kamery |
-
-Nowy wóz: skopiuj `config/wozy/test_bryla.toml` i `modele/test_bryla.py`, zmień `model = "..."`
-i wymiary.
+| `ZADANIE.md` | opis zadania dla Claude Code |
+| `REFERENCJE.md` | źródła i wymiary |
+| `POSTEP.md` | postęp prac |

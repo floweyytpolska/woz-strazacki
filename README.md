@@ -6,6 +6,10 @@ sprawdza w slicerze i zapisuje jako STL i 3MF.
 
 Wszystko działa lokalnie i na darmowych programach.
 
+![Model wozu Renault D16 4x4 OSP Gryfice, wersja kolorowa](gotowe/renault-d16-osp-gryfice/kolorowa/rendery/skos_przod_lewy.jpg)
+
+*Pierwszy gotowy wóz: Renault D16 4x4 z OSP Gryfice, 449[Z]22 (render z Blendera).*
+
 ## Stan projektu
 
 | co | stan |
@@ -14,11 +18,35 @@ Wszystko działa lokalnie i na darmowych programach.
 | Windows Server 2025 | ✅ `run.py test` przechodzi w całości (6/6) |
 | Rendery na karcie graficznej | ✅ 7 widoków bryły testowej w 43 s (RTX 5060 Laptop) |
 | Linux (CachyOS) | ⏳ jeszcze niesprawdzone |
-| Model prawdziwego wozu | ⏳ wóz nie jest jeszcze wybrany |
+| Model prawdziwego wozu | ✅ [Renault D16 4x4, OSP Gryfice 449[Z]22](#gotowe-modele) |
 | Wydruk na drukarce | ⏳ jeszcze niesprawdzone |
 
-Na razie jest tylko `test_bryla`. Ma umowne wymiary i nie przedstawia żadnego prawdziwego
-pojazdu.
+## Gotowe modele
+
+### Renault D16 4x4, OSP Gryfice 449[Z]22
+
+Podwozie Renault D16 High K 4x4, zabudowa Moto-Truck. Złożony model ma 170 x 61 x 110 mm
+(z lusterkami i masztem).
+
+| bok | tył |
+|---|---|
+| ![Lewy bok](gotowe/renault-d16-osp-gryfice/kolorowa/rendery/bok_lewy.jpg) | ![Skos z tyłu](gotowe/renault-d16-osp-gryfice/kolorowa/rendery/skos_tyl_prawy.jpg) |
+
+| wersja | części | filament | czas | pliki |
+|---|---|---|---|---|
+| kolorowa | 43 | ok. 155 g | ok. 18 h | [kolorowa/](gotowe/renault-d16-osp-gryfice/kolorowa) |
+| jednokolorowa | 27 | ok. 145 g | ok. 16,5 h | [jednokolorowa/](gotowe/renault-d16-osp-gryfice/jednokolorowa) |
+
+Masy i czasy to wyliczenia PrusaSlicera dla ogólnego profilu PLA.
+
+- **Zacznij od kuponu:** [`0_kupon/kupon.3mf`](gotowe/renault-d16-osp-gryfice/0_kupon/kupon.3mf) sprawdza, czy pasuje
+  luz czopów.
+- Drukarka bez zmieniacza filamentów: użyj `kolorowa/plyty_kolorami/`, po jednej płycie
+  na kolor.
+- W wersji jednokolorowej dodaj ręcznie podpory pod cztery małe wypukłości: dwie przy
+  narożnikach dachu zabudowy i dwie z przodu kabiny.
+- Składanie krok po kroku: [`CZYTAJ_MNIE.txt`](gotowe/renault-d16-osp-gryfice/CZYTAJ_MNIE.txt).
+- Co jest pewne, a co zgadnięte: [`RAPORT.md`](gotowe/renault-d16-osp-gryfice/RAPORT.md).
 
 ## Szybki start
 
@@ -146,7 +174,8 @@ Pliku `.env` nie wrzucaj na GitHuba.
 | `run.py` | punkt startowy |
 | `woz/` | zwykły Python: narzędzia, slicer, STL/3MF, pomiary, samotest |
 | `bl/` | kod w Blenderze: geometria, czopy, kontrola, orientacja, rendery, kamera |
-| `modele/` | modele pojazdów (`build(ctx)`), na razie tylko `test_bryla.py` |
+| `modele/` | modele pojazdów (`build(ctx)`); `test_bryla.py` to bryła do testów, nie prawdziwy wóz |
+| `gotowe/` | modele gotowe do druku: STL, 3MF, Blender i obrazki |
 | `config/` | druk, slicer, wymiary pojazdów |
 | `testy/` | test dopasowania kamery |
 | `ZADANIE.md` | opis zadania dla Claude Code |

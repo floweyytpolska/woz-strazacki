@@ -1,1 +1,6 @@
 * text=auto eol=lf
+*.stl binary
+*.3mf binary
+*.blend binary
+*.jpg binary
+*.png binary

@@ -1,0 +1,49 @@
+RENAULT D16 HIGH K P4x4 280 E6, zabudowa Moto-Truck, OSP Gryfice 449[Z]22
+Model do druku FDM w skali 1:50. Zlozony: 170 x 61 x 110 mm (z lusterkami i masztem).
+
+CO JEST W PACZCE
+  0_kupon\            plytka do dobrania luzu czopow - wydrukuj NAJPIERW
+  jednokolorowa\      27 czesci, jedna plyta, ok. 145 g i 16,5 h
+  kolorowa\           43 czesci, ok. 155 g i 18 h
+  RAPORT.md           co jest pewne, co zgadniete
+
+  W kazdej wersji:
+    stl\              kazda czesc osobno, juz ulozona do druku
+    plyta_*.3mf       gotowe plyty (w kolorowej takze plyty_kolorami\, po jednej na filament)
+    calosc_zlozona.3mf  model zlozony - do podgladu, nie do druku
+    model.blend       model w Blenderze
+    rendery\          widoki
+    slicer.md         masa i czas kazdej czesci wg PrusaSlicer
+
+DRUK
+  Dysza 0,4 mm, warstwa 0,16 mm, stol 220 x 220 mm, BEZ PODPOR.
+  Czasy i masy wyzej to wyliczenia dla ogolnego profilu PLA, nie dla konkretnej drukarki.
+  Nic z tego nie bylo jeszcze wydrukowane.
+
+KUPON
+  Gniazda maja luz 0,10 / 0,15 / 0,20 / 0,25 / 0,30 mm (liczba naciec = numer gniazda).
+  Pliki wozu sa zrobione z luzem 0,20 mm. Jesli lepiej pasuje inny, trzeba zbudowac
+  model od nowa w projekcie (config\druk.toml, luz_czopa).
+
+SKLADANIE   (L = lewa strona, kierowcy; P = prawa)
+  Kroki oznaczone [K] dotycza tylko wersji kolorowej.
+
+  1. Podwozie: przeloz osie przez otwory, na konce osi kola.
+     [K] W kola wklej tarcze felg (przednie ze srubami, tylne z otworami).
+  2. Na boki ramy: zbiornik paliwa (P), skrzynka (L), stopnie L i P.
+  3. Zderzak na przod ramy, belka tylna na tyl.
+     [K] W wyciecie zderzaka: wyciagarka z reflektorami.
+  4. Kabina - na czopy: lampy dalekosiezne, daszek, belka sygnalowa, lusterka.
+     [K] Wklej: szyby L, P i przednia, grill, wlaz dachowy, blotniki przednie, nadkola.
+  5. Zabudowa - na tyl: drabina tylna, pacholki.
+     [K] Wklej: zaluzje lewe, prawe i tylna, blotniki tylne, lampy blyskowe.
+  6. Na dach zabudowy: skrzynia (L), drabina (srodek), weze (P), ramy, porecz (tyl),
+     pojemniki (przy przedniej ramie), maszt (przedni lewy rog; mozna pominac).
+  7. Postaw kabine i zabudowe na ramie.
+
+KOLORY (wersja kolorowa)
+  czerwony: kabina, zabudowa        czarny: rama, kola, lusterka, drabina tylna, grill
+  grafitowy: szyby, zaluzje         bialy: blotniki, zderzak, skrzynia
+  srebrny: felgi, maszt, zbiornik   niebieski: lampy
+  zielony: weze    zolty: tylna tablica    pomaranczowy: pacholki    brazowy: drabina
+  Pasy, logo, numer i herb sa wypukle w kolorze czesci - do pomalowania.
